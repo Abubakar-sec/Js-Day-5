@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DAY 5</title>
+</head>
+<body>
+
+<script>
+
+  // =========================================
+  // 1. What is the Spread Operator?
+  // =========================================
+  // Spread operator (...) is used to expand elements
+  // of an array or properties of an object.
+
+  const arr1 = [1, 2, 3];
+  const arr2 = [...arr1, 4, 5];
+
+  console.log(arr2);
+
+  const obj1 = { name: "Aman" };
+  const obj2 = { ...obj1, age: 22 };
+
+  console.log(obj2);
+
+
+  // =========================================
+  // 2. What are Closures?
+  // =========================================
+  // A closure is created when an inner function
+  // remembers variables of its outer function
+  // even after the outer function has finished execution.
+
+  function outerFunction() {
+    let count = 0;
+
+    function innerFunction() {
+      count++;
+      console.log(count);
+    }
+
+    return innerFunction;
+  }
+
+  const closureExample = outerFunction();
+  closureExample();
+  closureExample();
+
+
+  // =========================================
+  // 3. call(), apply(), bind()
+  // =========================================
+  // These methods are used to control the value of 'this'
+
+  const person = {
+    name: "Rahul"
+  };
+
+  function greet(city, country) {
+    console.log(
+      "Hello " + this.name + " from " + city + ", " + country
+    );
+  }
+
+  // call → arguments passed individually
+  greet.call(person, "Delhi", "India");
+
+  // apply → arguments passed as array
+  greet.apply(person, ["Mumbai", "India"]);
+
+  // bind → returns a new function
+  const boundFunc = greet.bind(person, "Pune", "India");
+  boundFunc();
+
+
+  // =========================================
+  // 4. Use of setTimeout
+  // =========================================
+  // setTimeout executes a function once after a delay
+
+  setTimeout(() => {
+    console.log("Executed after 2 seconds");
+  }, 2000);
+
+
+  // =========================================
+  // 5. Event Loop and Call Stack
+  // =========================================
+  // Call Stack executes synchronous code first
+  // Async code goes to Web APIs
+  // Callback Queue waits
+  // Event Loop moves callback to Call Stack
+
+  console.log("Start");
+
+  setTimeout(() => {
+    console.log("Inside setTimeout");
+  }, 0);
+
+  console.log("End");
+
+
+  // =========================================
+  // 6. What are Promises and why do we need them?
+  // =========================================
+  // Promises handle asynchronous operations
+  // They avoid callback hell and provide chaining
+
+  const myPromise = new Promise((resolve, reject) => {
+    let success = true;
+    if (success) resolve("Promise Resolved");
+    else reject("Promise Rejected");
+  });
+
+  myPromise.then(result => console.log(result));
+
+
+  // =========================================
+  // 7. Purpose of async/await
+  // =========================================
+  // async/await makes promise-based code
+  // easier to read and write
+
+  async function asyncFunc() {
+    const result = await myPromise;
+    console.log("Async/Await:", result);
+  }
+
+  asyncFunc();
+
+
+  // =========================================
+  // 8. What are Pure Functions?
+  // =========================================
+  // A pure function:
+  // - Always returns same output for same input
+  // - Does not modify external state
+
+  function pureAdd(a, b) {
+    return a + b;
+  }
+
+  console.log(pureAdd(2, 3));
+
+
+  // =========================================
+  // 9. Example of async/await
+  // =========================================
+
+  async function exampleAsyncAwait() {
+    try {
+      const data = await myPromise;
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  exampleAsyncAwait();
+
+
+  // =========================================
+  // 10. Temporal Dead Zone (TDZ)
+  // =========================================
+  // TDZ is the time between variable declaration
+  // and initialization where accessing the variable
+  // causes ReferenceError (let & const)
+
+  // console.log(a); // ❌ TDZ error
+  let a = 10;
+  console.log(a);
+
+
+  // =========================================
+  // 11. for-in Loop
+  // =========================================
+  // for-in loop is used to iterate over object keys
+
+  const student = {
+    name: "Rohit",
+    age: 20,
+    course: "MERN"
+  };
+
+  for (let key in student) {
+    console.log(key + ":", student[key]);
+  }
+
+//////////// odd even ///////////
+let num = [1,2,3,5,6,4,8,9,2,4,5,6,9,8,6,7]
+let storOdd = []
+let storEven = []
+for (let i = 0; i < num.length; i++) {
+  if (num[i]%2==0) {
+    storEven.push(num[i]);
+  }else{
+    storOdd.push(num[i])
+  }
+}
+   let oddAdd = storOdd.reduce((pre,cur)=>{
+      return pre+cur
+    })
+    console.log(oddAdd);   
+   let evenAdd = storEven.reduce((pre,cur)=>{
+      return pre+cur
+    })
+    console.log(evenAdd);
+
+</script>
+
+</body>
+</html>
